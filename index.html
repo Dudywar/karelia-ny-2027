@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Новый год 2027 · дом в Карелии · одна ночь 2–3 января</title>
+<title>Новый год 2027 · дом в Карелии · одна ночь 2–3, 3–4, 4–5 января</title>
 <style>
   :root {
     --bg:#0d1015; --card:#151a22; --card2:#12171e; --line:#232b37;
     --txt:#e9eef6; --dim:#8d9bb0; --acc:#5fb3ff; --price:#7ee2a8;
-    --good:#57d38c; --warn:#ffb454;
+    --good:#57d38c; --warn:#ffb454; --bad:#ff8a8a;
   }
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
@@ -14,19 +14,26 @@
     color:var(--txt); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     padding:40px 18px 72px;
   }
-  .wrap { max-width:1060px; margin:0 auto; }
+  .wrap { max-width:1080px; margin:0 auto; }
 
   header { margin-bottom:26px; }
   .kicker { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin:0 0 10px; }
   h1 { font-size:clamp(24px,3.6vw,34px); line-height:1.15; margin:0 0 12px; letter-spacing:-.6px; }
-  .lead { color:var(--dim); margin:0; max-width:66ch; }
+  .lead { color:var(--dim); margin:0; max-width:68ch; }
 
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0 30px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0 34px; }
   .stat { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
   .stat b { display:block; font-size:20px; letter-spacing:-.3px; }
   .stat span { font-size:12px; color:var(--dim); }
 
+  .day { margin:0 0 34px; }
+  .day-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .day h2 { font-size:20px; margin:0; letter-spacing:-.3px; }
+  .count { font-size:12px; color:var(--dim); background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  .sub { color:var(--dim); font-size:13.5px; margin:4px 0 14px; }
+
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch; }
+  .grid > .card:only-child { max-width:calc(33.333% - 11px); }
 
   .card {
     background:var(--card); border:1px solid var(--line); border-radius:18px;
@@ -44,18 +51,15 @@
   .pills { display:flex; flex-wrap:wrap; gap:6px; }
   .pill { font-size:11.5px; padding:4px 9px; border-radius:999px; background:#1c2431; color:#b9c6d8; white-space:nowrap; }
   .pill.km { color:var(--acc); }
-  .pill.dates { background:#241f36; color:#d8c9ff; }
   .pill.party { background:#152a20; color:var(--good); }
   .pill.noise { background:#241e13; color:#e0c48f; }
+  .pill.no-noise { background:#2a1a1a; color:var(--bad); }
   .pill.dep { background:#1f1b16; color:#d9b382; }
 
   .note { margin:0; color:#a7b5c8; font-size:13.8px; }
 
-  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
-  .tag { font-size:11.5px; color:#8d9bb0; border:1px solid var(--line); border-radius:7px; padding:3px 8px; }
-
   .cta {
-    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:auto; display:flex; align-items:center; justify-content:center; gap:8px;
     background:var(--acc); color:#0a1119; font-weight:650; font-size:14px;
     text-decoration:none; padding:11px 14px; border-radius:12px; transition:filter .15s;
   }
@@ -64,20 +68,16 @@
   .cta:hover span { transform:translateX(3px); }
 
   aside.note-box {
-    margin:26px 0 0; padding:16px 18px; border:1px solid #4a3a1f; background:#1e1810;
+    margin:28px 0 0; padding:16px 18px; border:1px solid #4a3a1f; background:#1e1810;
     border-radius:14px; color:#e7d8c4; font-size:13.6px;
   }
   aside.note-box b { color:var(--warn); }
-  aside.note-box a { color:#ffcf8a; }
 
-  details { margin:26px 0 0; border:1px solid var(--line); border-radius:14px; background:var(--card2); padding:0 18px; }
-  details summary { cursor:pointer; padding:14px 0; font-size:14px; font-weight:600; color:#c9d6e6; list-style:none; }
-  details summary::-webkit-details-marker { display:none; }
-  details summary::before { content:"＋"; color:var(--acc); margin-right:10px; font-weight:700; }
-  details[open] summary::before { content:"−"; }
-  details .body { padding:0 0 16px; color:#a7b5c8; font-size:13.6px; }
-  details .body p { margin:0 0 10px; }
-  details .body p:last-child { margin:0; }
+  aside.tip {
+    margin:26px 0 0; padding:16px 18px; border:1px solid #24405c; background:#101c29;
+    border-radius:14px; color:#cfe2f5; font-size:13.6px;
+  }
+  aside.tip b { color:#8fc9ff; }
 
   .ask { margin:30px 0 0; border:1px solid var(--line); border-radius:16px; background:var(--card); padding:20px; }
   .ask h3 { margin:0 0 12px; font-size:16px; }
@@ -90,13 +90,12 @@
 
   @media (max-width:900px) {
     .grid { grid-template-columns:repeat(2,1fr); }
-    .grid > .card:last-child { grid-column:1 / -1; }
+    .grid > .card:only-child { max-width:none; }
   }
   @media (max-width:640px) {
-    .grid { grid-template-columns:1fr; }
-    .grid > .card:last-child { grid-column:auto; }
     body { padding:26px 14px 56px; }
     .stats { grid-template-columns:1fr; }
+    .grid { grid-template-columns:1fr; }
     .card-head { flex-direction:column; }
     .price { text-align:left; }
   }
@@ -104,17 +103,24 @@
 
 <header>
   <p class="kicker">Проверено в календаре Авито · 14 декабря</p>
-  <h1>Дом в Карелии на одну ночь: 2 → 3 января</h1>
-  <p class="lead">Только те объявления, где Авито реально разрешает заезд 2 января и выезд 3-го. Всё, что требует двух и более ночей или уже занято, из подборки убрано.</p>
+  <h1>Дом в Карелии на одну ночь: 2–3, 3–4 или 4–5 января</h1>
+  <p class="lead">Только те объявления, где Авито реально разрешает заезд и выезд на следующий день. Всё, что требует двух и более ночей или уже занято, из подборки убрано.</p>
 </header>
 
 <div class="stats">
-  <div class="stat"><b>3 дома</b><span>берут ровно одну ночь</span></div>
-  <div class="stat"><b>8 500 – 11 000 ₽</b><span>за ночь, без наценок</span></div>
-  <div class="stat"><b>6 – 8 гостей</b><span>максимум в этих домах</span></div>
+  <div class="stat"><b>7 вариантов</b><span>на одну ночь, без минимума в 2–3 дня</span></div>
+  <div class="stat"><b>8 500 – 15 000 ₽</b><span>за ночь, всё в пределах 20 000 ₽</span></div>
+  <div class="stat"><b>до 16 гостей</b><span>на 4–5 января есть дома и под 9 человек</span></div>
 </div>
 
-<div class="grid">
+
+<section class="day">
+  <div class="day-head">
+    <h2>2 → 3 января</h2>
+    <span class="count">3 дома</span>
+  </div>
+  <p class="sub">Заезд 2-го, выезд 3-го. Проверено в календаре: 3 января остаётся доступным для выезда.</p>
+  <div class="grid">
       <article class="card">
         <div class="card-head">
           <div class="card-title">
@@ -126,9 +132,8 @@
             <div class="unit">за 1 ночь</div>
           </div>
         </div>
-        <div class="pills"><span class="pill km">15 км от города</span><span class="pill cap">до 8 гостей</span><span class="pill dates">2 → 3 января</span><span class="pill noise">шум до 21:00</span><span class="pill dep">залог 5 000 ₽</span></div>
+        <div class="pills"><span class="pill km">15 км от города</span><span class="pill cap">до 8 гостей</span><span class="pill noise">шум до 21:00</span><span class="pill dep">залог 5 000 ₽</span></div>
         <p class="note">Самый вместительный из тех, кто берёт одну ночь: 8 спальных мест, 4 комнаты. Цена за ночь не зависит от числа гостей — проверял на восьмерых. Заезд с 14:00, выезд до 12:00.</p>
-        <div class="tags"><span class="tag">4 комнаты</span><span class="tag">Пляж рядом</span><span class="tag">Залог 5 000 ₽</span></div>
         <a class="cta" href="https://www.avito.ru/petrozavodsk/doma_dachi_kottedzhi/4-k._kottedzh_125_m_2554792768" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
       </article>
       <article class="card">
@@ -142,9 +147,8 @@
             <div class="unit">за 1 ночь</div>
           </div>
         </div>
-        <div class="pills"><span class="pill km">18 км от города</span><span class="pill cap">до 7 гостей</span><span class="pill dates">2 → 3 января</span><span class="pill party">вечеринки разрешены</span><span class="pill noise">шум до 23:00</span><span class="pill dep">залог 10 000 ₽</span></div>
-        <p class="note">Единственный в подборке, где хозяин официально разрешил вечеринки — и шуметь можно до 23:00. Пять комнат, 130 м². Минус: в календаре максимум 7 гостей.</p>
-        <div class="tags"><span class="tag">5 комнат</span><span class="tag">Вечеринки разрешены</span><span class="tag">Залог 10 000 ₽</span></div>
+        <div class="pills"><span class="pill km">18 км от города</span><span class="pill cap">до 7 гостей</span><span class="pill party">вечеринки разрешены</span><span class="pill noise">шум до 23:00</span><span class="pill dep">залог 10 000 ₽</span></div>
+        <p class="note">Единственный, где хозяин официально разрешил вечеринки — и шуметь можно до 23:00. Пять комнат, 130 м². Минус: в календаре максимум 7 гостей.</p>
         <a class="cta" href="https://www.avito.ru/petrozavodsk/doma_dachi_kottedzhi/5-k._gostevoy_dom_130_m_7949847904" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
       </article>
       <article class="card">
@@ -158,36 +162,106 @@
             <div class="unit">за 1 ночь</div>
           </div>
         </div>
-        <div class="pills"><span class="pill km">40 км от города</span><span class="pill cap">до 6 гостей</span><span class="pill dates">2 → 3 января</span><span class="pill dep">залог 5 000 ₽</span></div>
-        <p class="note">Самая низкая цена за одну ночь — 8 500 ₽. Четыре комнаты, 120 м², но максимум шесть гостей: на большую компанию не хватит.</p>
-        <div class="tags"><span class="tag">4 комнаты</span><span class="tag">Пляж рядом</span><span class="tag">Залог 5 000 ₽</span></div>
+        <div class="pills"><span class="pill km">40 км от города</span><span class="pill cap">до 6 гостей</span><span class="pill dep">залог 5 000 ₽</span></div>
+        <p class="note">Самая низкая цена за одну ночь — 8 500 ₽. Четыре комнаты, 120 м², но максимум шесть гостей.</p>
         <a class="cta" href="https://www.avito.ru/petrozavodsk/doma_dachi_kottedzhi/4-k._dom_120_m_2277519710" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
+      </article></div>
+</section>
+<section class="day">
+  <div class="day-head">
+    <h2>3 → 4 января</h2>
+    <span class="count">1 дом</span>
+  </div>
+  <p class="sub">Если 2-го не получается. Заезд 3 января, выезд 4-го — одна ночь.</p>
+  <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <h3>Дом 120 м², 4 комнаты</h3>
+            <a class="addr" href="https://yandex.ru/maps/?text=%D1%81.%20%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%BE%D0%B5%2C%20%D0%9E%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%20133%2C%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F" target="_blank" rel="noopener">с. Деревянное, Онежская ул., 133</a>
+          </div>
+          <div class="price">
+            <div class="amount">8 500&nbsp;₽</div>
+            <div class="unit">за 1 ночь</div>
+          </div>
+        </div>
+        <div class="pills"><span class="pill km">40 км от города</span><span class="pill cap">до 6 гостей</span><span class="pill dep">залог 5 000 ₽</span></div>
+        <p class="note">На 3 → 4 января календарь разрешает выезд 4-го: это ровно одна ночь и те же 8 500 ₽. Максимум 6 гостей.</p>
+        <a class="cta" href="https://www.avito.ru/petrozavodsk/doma_dachi_kottedzhi/4-k._dom_120_m_2277519710" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
+      </article></div>
+</section>
+<section class="day">
+  <div class="day-head">
+    <h2>4 → 5 января</h2>
+    <span class="count">3 дома</span>
+  </div>
+  <p class="sub">Одна ночь, заезд 4-го. Здесь есть дома, куда влезают 9 человек.</p>
+  <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <h3>Дом 277 м², 8 комнат</h3>
+            <a class="addr" href="https://yandex.ru/maps/?text=%D0%B4.%20%D0%A7%D0%B0%D1%81%D0%BE%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%2C%2010%2C%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F" target="_blank" rel="noopener">д. Часовенская, 10</a>
+          </div>
+          <div class="price">
+            <div class="amount">13 700&nbsp;₽</div>
+            <div class="unit">за 1 ночь</div>
+          </div>
+        </div>
+        <div class="pills"><span class="pill km">52 км от города</span><span class="pill cap">до 16 гостей</span><span class="pill no-noise">шум нельзя</span><span class="pill dep">залог 5 000 ₽</span></div>
+        <p class="note">8 комнат и 277 м² — реально большой дом. 13 700 ₽ за ночь и до 16 гостей, то есть 9 человек помещаются свободно. Шуметь нельзя.</p>
+        <a class="cta" href="https://www.avito.ru/kondopoga/doma_dachi_kottedzhi/8-k._dom_277_m_2296371079" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
       </article>
-</div>
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <h3>Дом 167 м², 5 комнат</h3>
+            <a class="addr" href="https://yandex.ru/maps/?text=%D1%81.%20%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D1%8F%D0%BD%D0%BD%D0%BE%D0%B5%2C%20%D0%9F%D1%80%D0%B8%D0%B1%D1%80%D0%B5%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80.%2C%204%2C%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F" target="_blank" rel="noopener">с. Деревянное, Прибрежный пер., 4</a>
+          </div>
+          <div class="price">
+            <div class="amount">15 000&nbsp;₽</div>
+            <div class="unit">за 1 ночь</div>
+          </div>
+        </div>
+        <div class="pills"><span class="pill km">40 км от города</span><span class="pill cap">до 10 гостей</span><span class="pill noise">шум до 21:00</span><span class="pill dep">залог 15 000 ₽</span></div>
+        <p class="note">5 комнат, 10 человек, шум до 21:00. Залог 15 000 ₽ и животных нельзя. 15 000 ₽ за ночь.</p>
+        <a class="cta" href="https://www.avito.ru/petrozavodsk/doma_dachi_kottedzhi/5-k._dom_167_m_4386887295" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <h3>Дом 70 м², 3 комнаты</h3>
+            <a class="addr" href="https://yandex.ru/maps/?text=%D1%81.%20%D0%9A%D0%BE%D0%BD%D1%87%D0%B5%D0%B7%D0%B5%D1%80%D0%BE%2C%20%D0%A1%D0%BE%D0%B2%D1%85%D0%BE%D0%B7%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2029%2C%20%D0%9A%D0%B0%D1%80%D0%B5%D0%BB%D0%B8%D1%8F" target="_blank" rel="noopener">с. Кончезеро, Совхозная ул., 29</a>
+          </div>
+          <div class="price">
+            <div class="amount">15 000&nbsp;₽</div>
+            <div class="unit">за 1 ночь</div>
+          </div>
+        </div>
+        <div class="pills"><span class="pill km">50 км от города</span><span class="pill cap">до 8 гостей</span><span class="pill party">вечеринки разрешены</span><span class="pill dep">залог 5 000 ₽</span></div>
+        <p class="note">Вечеринки разрешены, есть баня. 70 м² на 8 человек — плотно, но шуметь официально можно, и цена 15 000 ₽ за ночь.</p>
+        <a class="cta" href="https://www.avito.ru/kondopoga/doma_dachi_kottedzhi/3-k._dom_70_m_2791392722" target="_blank" rel="noopener">Открыть на Авито<span>→</span></a>
+      </article></div>
+</section>
 
-<aside class="note-box">
-  <b>Если вас всё-таки 9 —</b> одну ночь на 9 человек не сдаёт ни один дом из проверенных: у всех больших в календаре блокируется 3 января, то есть минимум двое суток. Единственный вариант, который влезает и в компанию, и в бюджет — Верховье, 300 м²: две ночи 2 → 4 января за 18 500 ₽, это 9 250 ₽ за ночь. <a href="https://www.avito.ru/kareliya_shuya/doma_dachi_kottedzhi/6-k._dom_300_m_8494710431" target="_blank" rel="noopener">Открыть объявление →</a>
+<aside class="tip">
+  <b>Если вас 9 человек —</b> на 2–3 и 3–4 января свободны только дома на 6–8 гостей. Под девятерых на одну ночь подходят два дома в разделе <b>4 → 5 января</b>: Часовенская (277 м², до 16 гостей, 13 700 ₽) и Деревянное (167 м², до 10 гостей, 15 000 ₽). Оба в бюджете.
 </aside>
 
-<details>
-  <summary>Как это проверялось</summary>
-  <div class="body">
-    <p>В каждом объявлении я открывал календарь, выбирал заезд 2 января и смотрел, какие дни Авито оставляет доступными для выезда. Если 3 января в календаре блокируется — значит хозяин поставил минимум двое суток, и такая карточка в подборку не попала.</p>
-    <p>Цену брал не с карточки, а из календаря после выбора дат и нужного числа гостей. На карточках Авито пишет «от» — это базовая ставка, к праздникам она часто вырастает в два-четыре раза.</p>
-    <p>Итог: из более чем 60 проверенных домов в радиусе 60 км одну ночь 2 → 3 января берут только эти три.</p>
-  </div>
-</details>
+<aside class="note-box">
+  <b>Цены — не «от» с карточки.</b> В каждом объявлении я открывал календарь, выбирал дату заезда, дату выезда и число гостей, и брал сумму, которую Авито показывает к оплате. На карточках часто висит базовая ставка за двоих в обычный день — к праздникам она вырастает в 2–5 раз.
+</aside>
 
 <div class="ask">
   <h3>Готовое сообщение хозяину</h3>
-  <pre>Здравствуйте! Хотим снять дом на одну ночь 2–3 января (заезд 2-го, выезд 3-го), нас 8 человек.
+  <pre>Здравствуйте! Хотим снять дом на одну ночь, нас 9 человек.
 Подскажите, пожалуйста:
-1) эти даты ещё свободны и берёте ли вы на одну ночь;
-2) какая итоговая цена за сутки именно на праздники;
+1) на какие даты в начале января (2–3, 3–4 или 4–5) у вас есть свободное окно;
+2) берёте ли вы ровно на одну ночь и какая итоговая цена за сутки именно на праздники;
 3) нужен ли залог и в каком размере;
 4) можно ли шуметь до 22–23 часов — у нас семейный новогодний ужин, без громкой музыки.
 Спасибо!</pre>
 </div>
 
-<footer>Данные: Авито, «Дома, дачи, коттеджи → Снять → Посуточно», Республика Карелия. Даты и цена проверены в календаре объявления 14 декабря 2026. Расстояния — по дорогам от Петрозаводска, приблизительно.</footer>
+<footer>Данные: Авито, «Дома, дачи, коттеджи → Снять → Посуточно», Республика Карелия. Доступность, минимальный срок и итоговая цена проверены в календаре объявления 14 декабря 2026. Расстояния — по дорогам от Петрозаводска, приблизительно. Цены и наличие меняются: перед бронью сверяйтесь в объявлении.</footer>
 </div></body></html>
